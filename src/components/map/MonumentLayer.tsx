@@ -5,6 +5,7 @@ import { useChronoStore } from '@/store/useChronoStore';
 import { monumentStatusAt } from '@/lib/geo';
 import { formatYear } from '@/lib/timeline';
 import { monumentIcon } from './icons';
+import { useIsMobile } from '@/lib/useIsMobile';
 
 /** Zoom semántico: los lugares menores aparecen sólo al acercarse. */
 const MIN_ZOOM_FOR_LABEL: Record<1 | 2 | 3, number> = { 1: 4, 2: 6, 3: 9 };
@@ -14,6 +15,8 @@ export function MonumentLayer() {
   const year = useChronoStore((s) => s.currentYear);
   const zoom = useChronoStore((s) => s.mapZoom);
   const labels = useChronoStore((s) => s.activeLayers.labels);
+  // En pantallas estrechas los rótulos aparecen un nivel de zoom más tarde para no amontonarse.
+  const labelBoost = useIsMobile() ? 1 : 0;
 
   const visible = useMemo(
     () =>
@@ -29,7 +32,7 @@ export function MonumentLayer() {
         <Marker
           key={m.id}
           position={[m.lat, m.lng]}
-          icon={monumentIcon(m, status, labels && zoom >= MIN_ZOOM_FOR_LABEL[m.importance])}
+          icon={monumentIcon(m, status, labels && zoom >= MIN_ZOOM_FOR_LABEL[m.importance] + labelBoost)}
           zIndexOffset={m.importance === 1 ? 0 : -200}
         >
           <Popup className="chrono-popup" maxWidth={300}>

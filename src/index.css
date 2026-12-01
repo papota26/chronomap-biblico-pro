@@ -18,6 +18,87 @@ body,
   margin: 0;
   background: var(--sand);
 }
+/* iOS: altura real visible (sin la barra de Safari) y sin rebote de página */
+#root {
+  height: 100dvh;
+}
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+select,
+a,
+input[type='range'] {
+  touch-action: manipulation;
+}
+
+/* Zonas seguras: la interfaz no queda bajo la isla dinámica ni la barra de inicio */
+.safe-area {
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+}
+.pb-safe {
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 639px) {
+  /* iOS hace zoom al enfocar campos con letra menor de 16 px */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  /* En el teléfono se hace zoom con dos dedos: sobran los botones +/− y la escala */
+  .leaflet-control-zoom,
+  .leaflet-control-scale {
+    display: none !important;
+  }
+  .leaflet-control-attribution {
+    font-size: 8px;
+  }
+  /* La ficha es una hoja inferior que llega al borde de la pantalla */
+  .sheet-mobile {
+    left: calc(-1 * env(safe-area-inset-left, 0px));
+    right: calc(-1 * env(safe-area-inset-right, 0px));
+    bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
+    height: min(80dvh, calc(100% - 48px));
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes sheet-up {
+  from { transform: translateY(40%); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Pantallas táctiles: pulgar del slider más grande */
+@media (pointer: coarse) {
+  .timeline-range::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: 5px;
+  }
+  .timeline-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-mobile,
+  .route-flow,
+  .pulse-ring {
+    animation: none !important;
+  }
+}
 
 @layer components {
   .glass {

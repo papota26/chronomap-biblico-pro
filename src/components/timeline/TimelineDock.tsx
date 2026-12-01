@@ -64,8 +64,8 @@ export function TimelineDock() {
 
   return (
     <div
-      className={`glass absolute bottom-3 z-[900] rounded-2xl px-3 pb-2 pt-2.5 transition-all duration-300 sm:px-4 ${
-        leftOpen ? 'left-3 md:left-[354px]' : 'left-3'
+      className={`glass pointer-events-auto absolute bottom-3 z-[900] rounded-2xl px-3 pb-2 pt-2.5 transition-all duration-300 sm:px-4 ${drawerOpen ? 'max-sm:hidden' : ''} ${
+        leftOpen ? 'left-3 sm:left-[354px]' : 'left-3'
       } ${drawerOpen ? 'right-3 lg:right-[434px]' : 'right-3'}`}
     >
       {/* Modo historia guiada */}
@@ -75,7 +75,7 @@ export function TimelineDock() {
             type="button"
             onClick={prevStep}
             disabled={(activeStep ?? 0) <= 0}
-            className="flex shrink-0 items-center gap-1 rounded-xl bg-white/50 px-2 text-xs font-medium text-ink hover:bg-white disabled:opacity-35 sm:px-3"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl bg-white/50 px-2 text-xs font-medium text-ink hover:bg-white disabled:opacity-35 sm:px-3"
           >
             <ChevronLeft className="h-4 w-4" />
             <span className="hidden sm:inline">Etapa anterior</span>
@@ -87,7 +87,7 @@ export function TimelineDock() {
               <span>
                 {w ? `Etapa ${activeStep! + 1} de ${c.waypoints.length}` : `Antes de su recorrido (${c.waypoints.length} etapas)`}
               </span>
-              <button type="button" onClick={() => selectCharacter(null)} className="rounded p-0.5 hover:bg-ink/10" aria-label="Quitar selección">
+              <button type="button" onClick={() => selectCharacter(null)} className="-my-1.5 rounded p-2.5 hover:bg-ink/10 sm:my-0 sm:p-0.5" aria-label="Quitar selección">
                 <X className="h-3 w-3" />
               </button>
             </div>
@@ -106,7 +106,7 @@ export function TimelineDock() {
             type="button"
             onClick={nextStep}
             disabled={activeStep != null && activeStep >= c.waypoints.length - 1}
-            className="flex shrink-0 items-center gap-1 rounded-xl bg-gold px-2 text-xs font-semibold text-white shadow hover:bg-gold-dark disabled:opacity-35 sm:px-3"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl bg-gold px-2 text-xs font-semibold text-white shadow hover:bg-gold-dark disabled:opacity-35 sm:px-3"
           >
             <span className="hidden sm:inline">Siguiente etapa</span>
             <ChevronRight className="h-4 w-4" />
@@ -114,12 +114,12 @@ export function TimelineDock() {
         </div>
       )}
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 sm:flex-nowrap">
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={togglePlaying}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-sand shadow hover:bg-ink-soft"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-sand shadow hover:bg-ink-soft sm:h-9 sm:w-9"
             aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
           >
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
@@ -141,7 +141,7 @@ export function TimelineDock() {
           </label>
         </div>
 
-        <div className="w-[92px] shrink-0 sm:w-[120px]">
+        <div className="min-w-0 flex-1 sm:w-[120px] sm:flex-none">
           <div className="font-display text-lg font-semibold leading-none tabular-nums text-ink sm:text-xl">{formatYear(year)}</div>
           <div className="mt-0.5 truncate text-[10px] uppercase tracking-wider" style={{ color: era?.color }}>
             {era?.name ?? '—'}
@@ -149,8 +149,8 @@ export function TimelineDock() {
         </div>
 
         {/* Regla temporal */}
-        <div className="relative min-w-0 flex-1 pb-4 pt-1">
-          <div className="relative h-7">
+        <div className="relative w-full min-w-0 pb-4 pt-1 sm:w-auto sm:flex-1">
+          <div className="relative h-9 sm:h-7">
             {/* Bandas de eras */}
             <div className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full bg-ink/10">
               {ERAS.map((e) => (
@@ -179,7 +179,7 @@ export function TimelineDock() {
                     key={i}
                     type="button"
                     onClick={() => goToStep(i)}
-                    className={`absolute bottom-0 z-10 h-2.5 w-1.5 -translate-x-1/2 rounded-sm ${i === activeStep ? 'bg-terracotta' : 'bg-gold-dark/80 hover:bg-terracotta'}`}
+                    className={`absolute bottom-0 z-10 h-2.5 w-1.5 -translate-x-1/2 rounded-sm [@media(pointer:coarse)]:pointer-events-none ${i === activeStep ? 'bg-terracotta' : 'bg-gold-dark/80 hover:bg-terracotta'}`}
                     style={{ left: `${yearToPos(wp.year) * 100}%` }}
                     title={`${i + 1}. ${wp.eventTitle} (${formatYear(wp.year)})`}
                     aria-label={`Etapa ${i + 1}: ${wp.eventTitle}`}

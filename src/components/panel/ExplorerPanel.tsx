@@ -173,12 +173,12 @@ export function ExplorerPanel() {
   /* ── Barra lateral mínima cuando el panel está cerrado */
   if (!open) {
     return (
-      <nav className="glass absolute left-3 top-3 z-[1000] flex flex-col items-center gap-1 rounded-2xl p-1.5" aria-label="Explorador (contraído)">
-        <button type="button" onClick={toggle} className="rounded-xl p-2 text-gold hover:bg-white/70" aria-label="Abrir explorador" title="Abrir explorador">
+      <nav className="glass pointer-events-auto absolute left-3 top-3 z-[1000] flex flex-col items-center gap-1 rounded-2xl p-1.5" aria-label="Explorador (contraído)">
+        <button type="button" onClick={toggle} className="rounded-xl p-2.5 text-gold hover:bg-white/70" aria-label="Abrir explorador" title="Abrir explorador">
           <Compass className="h-5 w-5" />
         </button>
         <span className="my-0.5 h-px w-6 bg-gold/30" />
-        <button type="button" onClick={focusSearch} className="rounded-xl p-2 text-ink-soft hover:bg-white/70 hover:text-ink" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
+        <button type="button" onClick={focusSearch} className="rounded-xl p-2.5 text-ink-soft hover:bg-white/70 hover:text-ink" aria-label="Buscar (Ctrl+K)" title="Buscar (Ctrl+K)">
           <Search className="h-5 w-5" />
         </button>
         <button
@@ -187,7 +187,7 @@ export function ExplorerPanel() {
             setTab('characters');
             toggle();
           }}
-          className="rounded-xl p-2 text-ink-soft hover:bg-white/70 hover:text-ink"
+          className="rounded-xl p-2.5 text-ink-soft hover:bg-white/70 hover:text-ink"
           aria-label="Lista de personajes"
           title="Personajes"
         >
@@ -199,7 +199,7 @@ export function ExplorerPanel() {
             setTab('map');
             toggle();
           }}
-          className="rounded-xl p-2 text-ink-soft hover:bg-white/70 hover:text-ink"
+          className="rounded-xl p-2.5 text-ink-soft hover:bg-white/70 hover:text-ink"
           aria-label="Opciones del mapa"
           title="Mapa y capas"
         >
@@ -211,7 +211,7 @@ export function ExplorerPanel() {
 
   return (
     <aside
-      className="glass absolute bottom-3 left-3 top-3 z-[1100] flex w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl sm:w-[330px] md:z-[1000]"
+      className="glass pointer-events-auto absolute bottom-3 left-3 top-3 z-[1100] flex w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl sm:w-[330px] md:z-[1000]"
       aria-label="Explorador de personajes"
     >
       {/* Cabecera */}

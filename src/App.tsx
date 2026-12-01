@@ -43,9 +43,12 @@ export default function App() {
     <div className="relative h-full w-full overflow-hidden bg-sand font-sans text-ink">
       <MapView />
       <div className="vignette pointer-events-none absolute inset-0 z-[400]" />
-      <ExplorerPanel />
-      <CharacterDrawer />
-      <TimelineDock />
+      {/* Capa de interfaz dentro de las zonas seguras del iPhone (isla dinámica, barra de inicio) */}
+      <div className="safe-area pointer-events-none absolute z-[600]">
+        <ExplorerPanel />
+        <CharacterDrawer />
+        <TimelineDock />
+      </div>
     </div>
   );
 }

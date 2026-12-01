@@ -7,6 +7,7 @@ import { contemporariesOf, generateQA, neighborsInTime, relationsOf, type QA } f
 import { isAliveAt, locationLabelAt, positionAt } from '@/lib/geo';
 import { formatSpan, formatYear } from '@/lib/timeline';
 import { initials } from '@/lib/search';
+import { isMobileNow } from '@/lib/useIsMobile';
 
 const KIND_META: Record<QA['kind'], { label: string; className: string }> = {
   tiempo: { label: 'Tiempo', className: 'bg-gold/20 text-gold-dark' },
@@ -42,6 +43,7 @@ export function ContemporariesTab({ c }: { c: Character }) {
     if (!showAll) toggleAll();
     const [lat, lng] = positionAt(o, y);
     flyTo(lat, lng, 8);
+    if (isMobileNow()) useChronoStore.getState().setDrawerOpen(false);
   };
 
   return (

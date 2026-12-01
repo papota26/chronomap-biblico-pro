@@ -6,6 +6,7 @@ import { CharacterMarkers } from './CharacterMarkers';
 import { CharacterRoute } from './CharacterRoute';
 import { RegionLabels } from './RegionLabels';
 import { BaseMap } from './BaseMap';
+import { isMobileNow } from '@/lib/useIsMobile';
 
 /**
  * Por defecto se usa sólo el mapa vectorial integrado (sin servicios externos ni claves de API).
@@ -16,18 +17,22 @@ const USE_TILES = import.meta.env.VITE_USE_TILES === '1';
 /** Sincroniza bounds/zoom del mapa con el store global. */
 function MapEvents() {
   const setMapView = useChronoStore((s) => s.setMapView);
-  const map = useMapEvents({
-    moveend: () => {
-      const b = map.getBounds();
-      setMapView(
-        [
-          [b.getSouth(), b.getWest()],
-          [b.getNorth(), b.getEast()],
-        ],
-        map.getZoom(),
-      );
-    },
-  });
+  const sync = () => {
+    const b = map.getBounds();
+    setMapView(
+      [
+        [b.getSouth(), b.getWest()],
+        [b.getNorth(), b.getEast()],
+      ],
+      map.getZoom(),
+    );
+  };
+  const map = useMapEvents({ moveend: sync });
+  // Sincroniza también la vista inicial, antes de que el usuario mueva el mapa.
+  useEffect(() => {
+    map.whenReady(sync);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map]);
   return null;
 }
 
@@ -47,7 +52,7 @@ export function MapView() {
   return (
     <MapContainer
       center={[32.2, 39.5]}
-      zoom={5}
+      zoom={isMobileNow() ? 4 : 5}
       minZoom={3}
       maxZoom={14}
       zoomControl={false}

@@ -3,6 +3,7 @@ import type { CharacterRole, EraId, Year } from '@/types/bible';
 import { getCharacterById } from '@/data';
 import { clampYear } from '@/lib/timeline';
 import { positionAt, stepIndexAtYear } from '@/lib/geo';
+import { isCompactNow, isMobileNow } from '@/lib/useIsMobile';
 
 /** Velocidades de reproducción: ¼×, ½×, 1×, 2× y 4×. */
 export const PLAY_SPEEDS = [0.25, 0.5, 1, 2, 4] as const;
@@ -65,7 +66,6 @@ interface ChronoState {
   setDrawerTab: (tab: DrawerTab) => void;
 }
 
-const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
 export const useChronoStore = create<ChronoState>()((set, get) => ({
   currentYear: -2085,
@@ -98,7 +98,7 @@ export const useChronoStore = create<ChronoState>()((set, get) => ({
       drawerOpen: true,
       drawerTab: 'profile',
       isPlaying: false,
-      leftPanelOpen: isMobile ? false : get().leftPanelOpen,
+      leftPanelOpen: isCompactNow() ? false : get().leftPanelOpen,
     });
     // Si el año actual cae dentro de su recorrido, conservamos el año y volamos a su posición.
     if (currentYear >= first.year && currentYear <= last.year) {
@@ -138,13 +138,13 @@ export const useChronoStore = create<ChronoState>()((set, get) => ({
 
   activeLayers: { routes: true, monuments: true, labels: true, regions: true },
   mapBounds: null,
-  mapZoom: 5,
+  mapZoom: isMobileNow() ? 4 : 5,
   flyTarget: null,
   toggleLayer: (layer) => set((s) => ({ activeLayers: { ...s.activeLayers, [layer]: !s.activeLayers[layer] } })),
   setMapView: (mapBounds, mapZoom) => set({ mapBounds, mapZoom }),
   flyTo: (lat, lng, zoom = 7) => set({ flyTarget: { lat, lng, zoom, nonce: Date.now() + Math.random() } }),
 
-  leftPanelOpen: !isMobile,
+  leftPanelOpen: !isCompactNow(),
   drawerOpen: false,
   drawerTab: 'profile',
   toggleLeftPanel: () => set((s) => ({ leftPanelOpen: !s.leftPanelOpen })),
