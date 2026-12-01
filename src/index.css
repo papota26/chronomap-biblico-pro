@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sand: #f4efe6;
+  --water: #d8e2e8;
+  --gold: #c59b27;
+  --terracotta: #b85042;
+  --ink: #2f2a24;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--sand);
+}
+
+@layer components {
+  .glass {
+    @apply border border-gold/25 bg-sand/80 shadow-glass backdrop-blur-md;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(197, 155, 39, 0.45) transparent;
+  }
+}
+
+/* ───────── Cartografía antigua moderna ───────── */
+.leaflet-container {
+  background: var(--water);
+  font-family: Inter, system-ui, sans-serif;
+}
+/* Positron sin etiquetas → arena cálida (#F4EFE6) y agua pizarra (#D8E2E8) */
+.tiles-base {
+  filter: sepia(0.42) saturate(0.85) hue-rotate(-6deg) brightness(1.02) contrast(0.96);
+}
+.tiles-relief {
+  mix-blend-mode: multiply;
+  filter: grayscale(1) sepia(0.25) brightness(1.1) contrast(0.85);
+}
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(120, 95, 55, 0.18) 100%);
+}
+.leaflet-control-attribution {
+  background: rgba(244, 239, 230, 0.7) !important;
+  font-size: 9px;
+  color: #8b806f;
+}
+.leaflet-control-zoom a,
+.leaflet-control-scale-line {
+  background: rgba(244, 239, 230, 0.9) !important;
+  color: var(--ink) !important;
+  border-color: rgba(197, 155, 39, 0.35) !important;
+}
+
+/* Etiquetas con halo de contraste crema */
+.map-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, 1px);
+  white-space: nowrap;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  pointer-events: none;
+  text-shadow:
+    0 0 2px var(--sand),
+    0 0 3px var(--sand),
+    0 0 4px var(--sand),
+    1px 1px 0 var(--sand),
+    -1px -1px 0 var(--sand),
+    1px -1px 0 var(--sand),
+    -1px 1px 0 var(--sand);
+}
+.map-label--major {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.map-label--ruins {
+  color: var(--terracotta);
+  font-style: italic;
+}
+.map-label--char {
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  transform: translate(-50%, 3px);
+}
+.map-label--selected {
+  font-family: Cinzel, serif;
+  font-size: 13px;
+  font-weight: 700;
+  transform: translate(-50%, 4px);
+}
+
+.monument-marker,
+.character-marker,
+.pulse-marker,
+.step-marker,
+.region-marker,
+.cluster-marker {
+  background: none !important;
+  border: none !important;
+}
+.monument-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1px rgba(47, 42, 36, 0.35));
+  transition: transform 0.2s;
+}
+.monument-inner svg {
+  transition: filter 0.6s;
+}
+.monument-inner:hover {
+  transform: scale(1.15);
+}
+.monument-inner.is-ruins svg {
+  opacity: 0.9;
+}
+
+.region-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: Cinzel, Georgia, serif;
+  text-transform: uppercase;
+  color: rgba(92, 82, 70, 0.55);
+  letter-spacing: 0.35em;
+  pointer-events: none;
+  text-shadow: 0 0 3px var(--sand), 0 0 6px var(--sand);
+}
+.region-label--lg { font-size: 17px; font-weight: 600; }
+.region-label--md { font-size: 13px; font-weight: 600; }
+.region-label--sm { font-size: 10px; letter-spacing: 0.25em; }
+.region-label--water {
+  color: rgba(70, 98, 118, 0.6);
+  font-style: italic;
+  font-family: 'EB Garamond', Georgia, serif;
+  text-transform: none;
+  letter-spacing: 0.2em;
+}
+
+/* Marcadores de personaje */
+.char-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--role);
+  border: 2.5px solid var(--sand);
+  box-shadow: 0 2px 6px rgba(47, 42, 36, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font: 600 11px Inter, sans-serif;
+  transition: transform 0.2s;
+}
+.char-dot:hover { transform: scale(1.12); }
+
+.cluster {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(197, 155, 39, 0.95) 55%, rgba(197, 155, 39, 0.35) 56%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font: 700 13px Inter, sans-serif;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+  margin-left: 50%;
+  margin-top: 50%;
+}
+
+/* Marcador pulsante en la posición actual del personaje */
+.pulse {
+  position: relative;
+  width: 44px;
+  height: 44px;
+}
+.pulse-core {
+  position: absolute;
+  inset: 6px;
+  border-radius: 9999px;
+  background: var(--terracotta);
+  border: 3px solid var(--sand);
+  box-shadow: 0 3px 10px rgba(47, 42, 36, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font: 700 12px Inter, sans-serif;
+}
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid var(--gold);
+  animation: pulse-ring 2s ease-out infinite;
+}
+.pulse-ring--2 { animation-delay: 1s; }
+.pulse--inactive .pulse-core { background: #8b806f; }
+.pulse--inactive .pulse-ring { display: none; }
+@keyframes pulse-ring {
+  from { transform: scale(0.7); opacity: 0.9; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+/* Nodos numerados de etapas */
+.step-node {
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 11px Inter, sans-serif;
+  border: 2px solid var(--gold);
+  box-shadow: 0 1px 4px rgba(47, 42, 36, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.step-node:hover { transform: scale(1.15); }
+.step-node--past { background: var(--gold); color: white; }
+.step-node--future { background: var(--sand); color: #9c7a1c; border-style: dashed; }
+.step-node--active { background: var(--terracotta); border-color: var(--sand); color: white; transform: scale(1.12); }
+
+/* Ruta animada en oro antiguo */
+.route-flow {
+  animation: route-dash 1.1s linear infinite;
+}
+@keyframes route-dash {
+  to { stroke-dashoffset: -18; }
+}
+
+/* Popups y tooltips */
+.chrono-popup .leaflet-popup-content-wrapper {
+  background: rgba(244, 239, 230, 0.97);
+  border: 1px solid rgba(197, 155, 39, 0.4);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px -8px rgba(47, 42, 36, 0.45);
+}
+.chrono-popup .leaflet-popup-tip { background: rgba(244, 239, 230, 0.97); }
+.chrono-popup .leaflet-popup-content { margin: 12px 14px; }
+.chrono-tooltip {
+  background: rgba(47, 42, 36, 0.92);
+  color: var(--sand);
+  border: none;
+  border-radius: 8px;
+  font: 12px Inter, sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.chrono-tooltip::before { border-top-color: rgba(47, 42, 36, 0.92) !important; }
+
+/* Animación de clústeres (complementa los estilos de leaflet.markercluster) */
+.leaflet-cluster-anim .leaflet-marker-icon,
+.leaflet-cluster-anim .leaflet-marker-shadow {
+  transition: transform 0.3s ease-out, opacity 0.3s ease-in;
+}
+.leaflet-cluster-spider-leg {
+  stroke: var(--gold) !important;
+  stroke-dasharray: 3 3;
+}
+
+/* Slider de la línea de tiempo: pista invisible, sólo el pulgar */
+.timeline-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.timeline-range:focus { outline: none; }
+.timeline-range::-webkit-slider-runnable-track { background: transparent; height: 100%; }
+.timeline-range::-moz-range-track { background: transparent; }
+.timeline-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 5px;
+  border-radius: 9999px;
+  background: var(--sand);
+  border: 3px solid var(--terracotta);
+  box-shadow: 0 2px 6px rgba(47, 42, 36, 0.4);
+}
+.timeline-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--sand);
+  border: 3px solid var(--terracotta);
+}
+.timeline-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.4); }
+
+@media (max-width: 640px) {
+  .tick-label:nth-child(even) { display: none; }
+}
