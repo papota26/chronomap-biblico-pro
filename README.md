@@ -15,9 +15,9 @@ npm run build:artifact  # un único HTML autocontenido (mapa vectorial sin tesel
 ```
 
 ### Publicación
-Cada `push` a `main` compila y publica el sitio en GitHub Pages mediante
-`.github/workflows/deploy.yml`. Requiere, una sola vez, activar en el repositorio
-**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+Cada `push` a `main` compila el sitio y lo publica en la rama `gh-pages`
+(`.github/workflows/deploy.yml`). GitHub Pages debe servir esa rama:
+**Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` / `(root)`**.
 
 ## Arquitectura
 
