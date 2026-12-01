@@ -7,8 +7,11 @@ import { CharacterRoute } from './CharacterRoute';
 import { RegionLabels } from './RegionLabels';
 import { BaseMap } from './BaseMap';
 
-/** En el build "artifact" (sin imágenes externas) se omiten las teselas y queda el mapa vectorial. */
-const USE_TILES = import.meta.env.VITE_OFFLINE_BASEMAP !== '1';
+/**
+ * Por defecto se usa sólo el mapa vectorial integrado (sin servicios externos ni claves de API).
+ * Las teselas de CARTO/Esri son opcionales: se activan compilando con VITE_USE_TILES=1.
+ */
+const USE_TILES = import.meta.env.VITE_USE_TILES === '1';
 
 /** Sincroniza bounds/zoom del mapa con el store global. */
 function MapEvents() {

@@ -5,7 +5,8 @@ Atlas histórico interactivo de la narrativa bíblica (Génesis → Apocalipsis)
 
 **Ver en línea:** https://papota26.github.io/chronomap-biblico-pro/
 
-Es una página estática: funciona sin servidor, sin cuentas y sin ningún servicio de IA.
+Es una página estática: funciona sin servidor, sin cuentas, sin claves de API y sin ningún servicio de IA.
+El mapa base es vectorial e integrado (costas de Natural Earth); las teselas externas son opcionales (`VITE_USE_TILES=1`).
 
 ```bash
 npm install
